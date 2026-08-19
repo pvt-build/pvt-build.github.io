@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Private Build — Skills · Sistema Nervioso</title>
-<meta name="description" content="Mapa de interconexiones de las skills del arsenal de Private Build, con % de uso real por nodo.">
+<meta name="description" content="Mapa de interconexiones de las skills del arsenal de Private Build, con % de uso real por nodo, más conectores y scouting.">
 <style>
   :root{
     --bg:#0a0e12; --bg-2:#0d1217;
@@ -92,6 +92,27 @@
   .legend .item{ display:flex; align-items:center; gap:8px; }
   .legend .swatch{ width:12px; height:12px; flex:none; }
   .legend .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
+
+  .section{ margin-top:44px; }
+  .section h2{ font-size:20px; font-weight:800; margin:0 0 6px; letter-spacing:-.01em; }
+  .section .section-sub{ font-size:13.5px; color:var(--ink-soft); line-height:1.6; max-width:66ch; margin:0 0 18px; }
+
+  .conn-grid{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  .conn-row{ display:grid; grid-template-columns:120px 90px 1fr; gap:14px; align-items:center; padding:11px 16px; background:var(--bg-2); }
+  .conn-row .cname{ font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--ink); }
+  .conn-row .ctag{ font-family:var(--font-mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:2px; text-align:center; }
+  .conn-row .ctag.conectado{ background:var(--nerve-soft,rgba(94,234,212,.12)); color:var(--nerve); }
+  .conn-row .ctag.gap{ background:rgba(226,104,90,.12); color:var(--red); }
+  .conn-row .ctag.oportunidad{ background:rgba(227,163,74,.12); color:var(--warm); }
+  .conn-row .ctag.research{ background:rgba(255,255,255,.06); color:var(--ink-faint); }
+  .conn-row .cnote{ font-size:12.5px; color:var(--ink-soft); }
+  .conn-row .cnote code{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink); background:rgba(255,255,255,.06); padding:1px 5px; border-radius:2px; }
+
+  .scout-card{ background:var(--bg-2); border:1px solid var(--line); border-radius:4px; padding:20px 22px; }
+  .scout-card .scname{ font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--nerve); margin-bottom:8px; }
+  .scout-card p{ font-size:13.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 10px; }
+  .scout-card .triggers{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .scout-card .trig{ font-family:var(--font-mono); font-size:11px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--ink-soft); padding:3px 8px; border-radius:3px; }
 </style>
 </head>
 <body>
@@ -122,6 +143,39 @@
     <div class="item"><span class="dot" style="background:var(--warm);"></span>uso medio (4%)</div>
     <div class="item"><span class="dot" style="background:var(--ink-faint);"></span>uso bajo (2%)</div>
     <div class="item"><span class="dot" style="background:var(--red);"></span>sin sesión propia</div>
+  </div>
+
+  <div class="section">
+    <h2>Conectores</h2>
+    <p class="section-sub">Panel de Claude.ai del 19/08. Conectado ≠ con dueño — si nadie del arsenal lo reclama, es fricción ya pagada y sin cobrar.</p>
+    <div class="conn-grid">
+      <div class="conn-row"><span class="cname">Notion</span><span class="ctag conectado">Conectado</span><span class="cnote">Dueño claro — casi todo el orquestador: <code>pvt-crm-agent</code>, <code>pvt-content-agent</code>, <code>pvt-infoproduct-agent</code>, <code>pvt-backlog-agent</code>, <code>pvt-comunidad-agent</code>, <code>pvt-founder-agent</code></span></div>
+      <div class="conn-row"><span class="cname">Gmail</span><span class="ctag conectado">Conectado</span><span class="cnote">Dueño claro — <code>pvt-asistente-agent</code></span></div>
+      <div class="conn-row"><span class="cname">Google Calendar</span><span class="ctag conectado">Conectado</span><span class="cnote">Dueño claro — <code>pvt-asistente-agent</code> + <code>morning</code></span></div>
+      <div class="conn-row"><span class="cname">Google Drive</span><span class="ctag gap">Gap</span><span class="cnote">Conectado, ninguna skill lo reclama todavía</span></div>
+      <div class="conn-row"><span class="cname">Miro</span><span class="ctag gap">Gap parcial</span><span class="cnote">Conectado, uso ad hoc — el MCP crea pero no mueve tarjetas, ninguna skill es dueña del tablero</span></div>
+      <div class="conn-row"><span class="cname">Canva</span><span class="ctag gap">Gap</span><span class="cnote">Conectado, candidato natural es <code>pvt-design-agent</code> — su SKILL.md todavía no lo menciona</span></div>
+      <div class="conn-row"><span class="cname">Strava</span><span class="ctag oportunidad">Oportunidad</span><span class="cnote">Sin conectar — <code>pvt-athlete-agent</code> ya pide running/sueño a mano, fricción ya declarada</span></div>
+      <div class="conn-row"><span class="cname">Alma</span><span class="ctag oportunidad">Oportunidad parcial</span><span class="cnote">Sin conectar — se solapa con el módulo de nutrición de Athlete OS, evaluar si suma o duplica</span></div>
+      <div class="conn-row"><span class="cname">Zapier</span><span class="ctag oportunidad">Cross-skill</span><span class="cnote">Sin conectar — automatización transversal, no de una sola skill; <code>pvt-arsenal-agent</code> decide si amerita dominio propio</span></div>
+      <div class="conn-row"><span class="cname">Vibiz</span><span class="ctag research">Sin research</span><span class="cnote">Sin conectar — falta averiguar qué hace antes de opinar</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Scouting</h2>
+    <p class="section-sub">Quién mantiene la sección de arriba actualizada.</p>
+    <div class="scout-card">
+      <div class="scname">pvt-scout-agent</div>
+      <p>El mismo gobierno que <code>pvt-arsenal-agent</code>, una capa más abajo: conectores en vez de skills. Sabe qué está conectado, quién lo usa, qué está conectado sin dueño (gap real) y qué conector sugerido calza con una fricción que una skill ya declaró — nunca sugiere herramienta nueva porque sí. No conecta nada por su cuenta y no decide si un gap amerita skill nueva: eso se lo entrega a <code>pvt-arsenal-agent</code>.</p>
+      <div class="triggers">
+        <span class="trig">qué conectores tengo</span>
+        <span class="trig">conectores más usados</span>
+        <span class="trig">scouting de conectores</span>
+        <span class="trig">audita los conectores</span>
+        <span class="trig">qué me falta conectar</span>
+      </div>
+    </div>
   </div>
 </div>
 
